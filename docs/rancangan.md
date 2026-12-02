@@ -173,7 +173,7 @@ FUNCTION urutkanData(data[], n)
     ENDIF
 
   OUTPUT "Urutkan berdasarkan:"
-    OUTPUT "1. Kalori (tertinggi ke terendah)"
+    OUTPUT "1. IMT (terendah ke tertinggi)"
     OUTPUT "2. IMT (tertinggi ke terendah)"
     DO
       INPUT "Pilih kriteria: ", kriteria
@@ -185,7 +185,7 @@ FUNCTION urutkanData(data[], n)
   FOR i = 0 TO n - 2
       SET idx = i
       FOR j = i + 1 TO n - 1
-        IF kriteria == 1 AND data[j].kalori > data[idx].kalori THEN
+        IF kriteria == 1 AND data[j].IMT < data[idx].IMT THEN
           SET idx = j
         ELSE IF kriteria == 2 AND data[j].IMT > data[idx].IMT THEN
           SET idx = j
