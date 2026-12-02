@@ -362,3 +362,20 @@ ENDFUNCTION
         WHILE pilihan != 0
     END
 ENDFUNCTION
+
+#Rancangan Struct
+struct pengguna
+{
+    char nama[50];
+    int umur;
+    int aktifitas;
+    int status;
+    char jenisKelamin[2];
+    float beratBadan;
+    float tinggiBadan;
+    float IMT;
+    float kalori;
+    float gula;
+    float protein;
+    float air;
+};
