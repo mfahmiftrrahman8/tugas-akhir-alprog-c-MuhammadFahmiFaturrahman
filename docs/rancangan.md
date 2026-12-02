@@ -301,7 +301,46 @@ ENDFUNCTION
     n : INTEGER
     pilihan : INTEGER
   BEGIN
-    SET n = 0 
+  SET data[0].nama = "Andi"
+    SET data[0].umur = 20
+    SET data[0].jenisKelamin = 'L'
+    SET data[0].beratBadan = 65
+    SET data[0].tinggiBadan = 170
+    SET data[0].aktifitas = 2
+
+  SET data[1].nama = "Budi"
+    SET data[1].umur = 19
+    SET data[1].jenisKelamin = 'L'
+    SET data[1].beratBadan = 48
+    SET data[1].tinggiBadan = 172
+    SET data[1].aktifitas = 1
+
+  SET data[2].nama = "Citra"
+    SET data[2].umur = 21
+    SET data[2].jenisKelamin = 'P'
+    SET data[2].beratBadan = 58
+    SET data[2].tinggiBadan = 160
+    SET data[2].aktifitas = 3
+
+  SET data[3].nama = "Dani"
+    SET data[3].umur = 22
+    SET data[3].jenisKelamin = 'L'
+    SET data[3].beratBadan = 82
+    SET data[3].tinggiBadan = 170
+    SET data[3].aktifitas = 1
+
+  SET data[4].nama = "Eka"
+    SET data[4].umur = 20
+    SET data[4].jenisKelamin = 'P'
+    SET data[4].beratBadan = 66
+    SET data[4].tinggiBadan = 160
+    SET data[4].aktifitas = 2
+
+  SET n = 5 
+
+   FOR i = 0 TO n - 1
+      hitungGizi(data, i)
+    ENDFOR
     
   DO
         SET pilihan = tampilkanPilihan()
