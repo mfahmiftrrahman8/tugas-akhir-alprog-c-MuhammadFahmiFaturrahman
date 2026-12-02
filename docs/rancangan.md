@@ -1,3 +1,4 @@
+#Algoritma Pseudocode
 DEFINE MAX = 30;
 
 STRUCT pengguna
