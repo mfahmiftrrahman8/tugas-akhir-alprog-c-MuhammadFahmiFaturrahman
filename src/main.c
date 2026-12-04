@@ -1,6 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include <string>
+#include <string.h>
 #define MAX 30
 
 struct pengguna
@@ -47,7 +47,7 @@ void hitungGizi(struct pengguna data[], int n){
         data[n].status = 3;
     }
 
-    if (strcmp(data[n].jenisKelamin , 'L') == 0)
+    if (strcmp(data[n].jenisKelamin , "L") == 0)
     {
         BMR = 66.5 + (13.7 * data[n].beratBadan) + (5 * data[n].tinggiBadan) - (6.8 * data[n].umur);
     }
@@ -57,23 +57,23 @@ void hitungGizi(struct pengguna data[], int n){
     
     }
 
-    if (data[n].aktifitas = 0)
+    if (data[n].aktifitas == 0)
     {
         faktor = 1.2;
     }
-    else if (data[n].aktifitas= 1)
+    else if (data[n].aktifitas == 1)
     {
        faktor = 1.375;
     }
-    else if (data[n].aktifitas= 2)
+    else if (data[n].aktifitas == 2)
     {
        faktor = 1.55;
     }
-    else if (data[n].aktifitas= 3)
+    else if (data[n].aktifitas == 3)
     {
        faktor = 1.725;
     }
-    else if (data[n].aktifitas= 4)
+    else if (data[n].aktifitas == 4)
     {
        faktor = 1.9;
     }
@@ -91,16 +91,16 @@ void hitungGizi(struct pengguna data[], int n){
 void tambahData(struct pengguna data[], int *n){
     if (*n == MAX)
     {
-        printf("DATA SUDAH PENUH");
+        printf("DATA SUDAH PENUH \n");
         return;
     }
     
     printf("Masukan nama : ");
-    scanf("%s", data[*n].nama);
+    scanf("%[^\n]", data[*n].nama);
     do
     {
         printf("Masukan umur : ");
-        scanf("%d", data[*n].umur);
+        scanf("%d", &data[*n].umur);
         if ( data[*n].umur < 18 ||  data[*n].umur > 60)
         {
             printf("PROGRAM HANYA UNTUK RENTANG UMUR 18-60 SAJA!!\n");
@@ -112,17 +112,17 @@ void tambahData(struct pengguna data[], int *n){
     {
         printf("Masukan jenis kelamin : ");
         scanf("%s", data[*n].jenisKelamin);
-        if (strcmp(data[*n].jenisKelamin , "L") != 0 || strcmp(data[*n].jenisKelamin , "L") != 0 )
+        if (strcmp(data[*n].jenisKelamin , "L") != 0 && strcmp(data[*n].jenisKelamin , "P") != 0 )
         {
             printf("ISI DENGAN P/L!!!\n");
         }
         
-    } while (strcmp(data[*n].jenisKelamin , "L") != 0 || strcmp(data[*n].jenisKelamin , "L") != 0 );
+    } while (strcmp(data[*n].jenisKelamin , "L") != 0 && strcmp(data[*n].jenisKelamin , "P") != 0 );
 
      do
     {
         printf("Masukan berat badan : ");
-        scanf("%d", data[*n].beratBadan);
+        scanf("%d", &data[*n].beratBadan);
         if ( data[*n].beratBadan < 38 ||  data[*n].beratBadan > 150)
         {
             printf("BERAT BADAN ABNORAML!! SILAHKAKN ISI KEMBALI \n");
@@ -133,19 +133,19 @@ void tambahData(struct pengguna data[], int *n){
     do
     {
         printf("Masukan tinggi badan : ");
-        scanf("%d", data[*n].tinggiBadan);
+        scanf("%d", &data[*n].tinggiBadan);
         if ( data[*n].tinggiBadan < 120 ||  data[*n].tinggiBadan > 260)
         {
             printf("TINGGI BADAN ABNORAML!! SILAHKAKN ISI KEMBALI \n");
         }
         
-    } while (data[*n].tinggiBadan < 38 ||  data[*n].tinggiBadan > 150);
+    } while (data[*n].tinggiBadan < 120 ||  data[*n].tinggiBadan > 260);
 
      do
     {
         printf("Tingkat aktivitas \n.0 = minim gerak \n.1 = ringan (minim gerak) \n.2 = sedang (1-3 hari olahraga perminggu) \n3. = berat (6-7 hari olahraga perminggu) \n.4 = sangat berat (sehari 2 kali olahraga perminggu)) ");
         printf("Masukan tingkat aktifitas anda : ");
-        scanf("%d", data[*n].aktifitas);
+        scanf("%d", &data[*n].aktifitas);
         if ( data[*n].aktifitas < 0 ||  data[*n].aktifitas > 4)
         {
             printf("TINGKAT AKTIVITAS TIDAK VALIDD \n");
@@ -154,13 +154,13 @@ void tambahData(struct pengguna data[], int *n){
     } while (data[*n].aktifitas < 0 ||  data[*n].aktifitas > 4);
     
     hitungGizi(data , *n);
-    n += 1;
+    *n ++;
     printf("Data berhasil ditambahkan");
 }
 
 void tampilkanData(struct pengguna data[], int n){
     int i;
-    char status[20];
+    char *status[20];
 
     if (n == 0)
     {
@@ -170,7 +170,7 @@ void tampilkanData(struct pengguna data[], int n){
     
     printf("No  Nama  Umur  BB  TB  IMT  Status  Kalori  Protein  Air  Gula");
 
-    for ( i = 0; i < n-1; i++)
+    for ( i = 0; i < n; i++)
     {
         if (data[i].status == 0)
         {
@@ -188,7 +188,7 @@ void tampilkanData(struct pengguna data[], int n){
         {
             status[20] = "Obesitas";
         }
-        printf("%d  %s  %d  %f  %f  %f  %d  %f  %f  %f %f", i+1,data[i].nama,data[i].umur,data[i].beratBadan,data[i].tinggiBadan,data[i].IMT,status,data[i].kalori,data[i].protein,data[i].air,data[i].gula);
+        printf("%d  %s  %d  %f  %f  %f  %s  %f  %f  %f %f \n", i+1,data[i].nama,data[i].umur,data[i].beratBadan,data[i].tinggiBadan,data[i].IMT,status,data[i].kalori,data[i].protein,data[i].air,data[i].gula);
     }
     
 }
@@ -206,7 +206,7 @@ void urutkanData(struct pengguna data[], int n){
         return;
     }
     
-    printf("Urutkann berdasarkan : \n1. IMT (Teringgi ke terendah) \n2. IMT (Terendah ke tertinggi)");
+    printf("Urutkann berdasarkan : \n1. IMT (Terendah ke tertinggi) \n2. IMT (Teringgi ke terendah)");
 
     do
     {
@@ -219,10 +219,10 @@ void urutkanData(struct pengguna data[], int n){
         
     } while (kriteria != 1 && kriteria !=2);
 
-    for ( i = 0; i < n-2; i++)
+    for ( i = 0; i < n-1; i++)
     {
        idx = i;
-       for ( j = i+1; i < n-1; i++)
+       for ( j = i+1; j < n; j++)
        {
         if (kriteria == 1 && data[j].IMT < data[idx].IMT)
         {
@@ -258,12 +258,12 @@ void cariNama(struct pengguna data[], int n){
     }
     
     printf("Masukan nama yang ingin dicari : ");
-    scanf("%s", &kunci);
+    scanf("%[^\n]s", &kunci);
     found = 0;
 
     for ( i = 0; i < n-1; i++)
     {
-        if (strcmp(data[i].nama, kunci))
+        if (strcmp(data[i].nama, kunci) == 0)
         {
             printf("Data ditemukan");
             printf("%d  %s  %d  %f  %f  %f  %d  %f  %f  %f %f", i+1,data[i].nama,data[i].umur,data[i].beratBadan,data[i].tinggiBadan,data[i].IMT,data[i].kalori,data[i].protein,data[i].air,data[i].gula);
@@ -273,7 +273,163 @@ void cariNama(struct pengguna data[], int n){
     }
     if (found == 0)
     {
-        print("DATA TIDAK DITEMUKAN");
+        printf("DATA TIDAK DITEMUKAN");
     }
+    
+}
+
+rekap(struct pengguna data[], int n){
+    int i;
+    float totalKalori;
+    float rataKalori;
+    int idxMax;
+    int idxMin;
+    int underWeight;
+    int normal;
+    int overWeight;
+    int obesitas;
+
+    if (n == 0)
+    {
+        printf("Belum ada data");
+    }
+    
+    totalKalori = 0;
+    idxMax = 0;
+    idxMin = 0;
+    underWeight = 0;
+    normal = 0;
+    overWeight = 0;
+    obesitas = 0;
+
+    for ( i = 0; i < n-1; i++)
+    {
+        totalKalori += data[i].kalori;
+        if (data[i].kalori > data[idxMax].kalori)
+        {
+            idxMax = i;
+        }
+        
+        else if (data[i].kalori < data[idxMax].kalori)
+        {
+            idxMin = i;
+        }
+    
+        if (data[i].status == 0)
+        {
+            underWeight++;
+        }
+        else if (data[i].status == 1)
+        {
+            normal++;
+        }
+        else if (data[i].status == 2)
+        {
+            overWeight++;
+        }
+        else
+        {
+            obesitas++;
+        }
+        
+        
+    }
+
+    rataKalori = totalKalori/n;
+    
+    printf("=== REKAP KEBUTUHAN GIZI ===");
+    printf("Jumlah penghuni  : %d", n);
+    printf("Rata-rata kalori : %f", rataKalori);
+    printf("Kalori tertinggi: %s dengan kalori %f", data[idxMax].nama, data[idxMax].kalori);
+    printf("Kalori terendah: %s dengan kalori %f", data[idxMin].nama, data[idxMin].kalori);
+    printf("Underweight : %d", underWeight);
+    printf("Normal : %d", normal);
+    printf("Overweight : %d", overWeight);
+    printf("Obesitas : %d", obesitas);
+    
+}
+
+int main(){
+    struct pengguna data[MAX];
+    int n;
+    int pilihan;
+
+    strcpy(data[0].nama, "Mufleh");
+    data[0].umur = 20;
+    strcpy(data[0].jenisKelamin, "L");
+    data[0].beratBadan = 52;
+    data[0].tinggiBadan = 170;
+    data[0].aktifitas = 1;
+
+    strcpy(data[1].nama, "Sen");
+    data[1].umur = 19;
+    strcpy(data[1].jenisKelamin, "L");
+    data[1].beratBadan = 40;
+    data[1].tinggiBadan = 160;
+    data[1].aktifitas = 1;
+
+    strcpy(data[2].nama, "Yazblue");
+    data[2].umur = 19;
+    strcpy(data[2].jenisKelamin, "L");
+    data[2].beratBadan = 54;
+    data[2].tinggiBadan = 171;
+    data[2].aktifitas = 1;
+
+    strcpy(data[3].nama, "Atuy");
+    data[3].umur = 19;
+    strcpy(data[3].jenisKelamin, "L");
+    data[3].beratBadan = 41;
+    data[3].tinggiBadan = 170;
+    data[3].aktifitas = 1;
+
+    strcpy(data[4].nama, "Deta");
+    data[4].umur = 19;
+    strcpy(data[4].jenisKelamin, "L");
+    data[4].beratBadan = 40;
+    data[4].tinggiBadan = 153;
+    data[4].aktifitas = 1;
+
+    n = 5;
+
+    for (int i = 0; i < n; i++)
+    {
+        hitungGizi(data,i);
+    }
+
+    do
+    {
+        pilihan = tampilkanPilihan();
+        if (pilihan == 1)
+        {
+            tambahData(data,&n);
+        }
+        else if (pilihan == 2)
+        {
+            tampilkanData(data, n);
+        }
+        else if (pilihan == 3)
+        {
+            urutkanData(data, n);
+        }               
+        else if (pilihan == 4)
+        {
+            cariNama(data, n);
+        }
+        else if (pilihan == 5)
+        {
+            rekap(data, n);
+        }
+        else if (pilihan == 0)
+        {
+            printf("TERIMAKASIH SEMOGA MEMBANTU");
+        }
+        else
+        {
+            printf("PILIHAN TIDAK VALID!!");
+        }
+        
+        
+    } while (pilihan != 0);
+    
     
 }
