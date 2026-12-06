@@ -21,7 +21,7 @@ struct pengguna
 
 int tampilkanPilihan(){
     int pilihan;
-    printf("==MENU KALKULATOR GIZI== \n1.Tambah data \n2.Tampilkan data \n3.Urutkan data \n4.Cari nama \n5.Rekap \n0.Keluar");
+    printf("==MENU KALKULATOR GIZI== \n1.Tambah data \n2.Tampilkan data \n3.Urutkan data \n4.Cari nama \n5.Rekap \n0.Keluar\n");
     scanf("%d", &pilihan);
     return pilihan;
 }
@@ -96,7 +96,7 @@ void tambahData(struct pengguna data[], int *n){
     }
     
     printf("Masukan nama : ");
-    scanf("%[^\n]", data[*n].nama);
+    scanf("%s", &data[*n].nama);
     do
     {
         printf("Masukan umur : ");
@@ -111,7 +111,7 @@ void tambahData(struct pengguna data[], int *n){
     do
     {
         printf("Masukan jenis kelamin : ");
-        scanf("%s", data[*n].jenisKelamin);
+        scanf("%1s", data[*n].jenisKelamin);
         if (strcmp(data[*n].jenisKelamin , "L") != 0 && strcmp(data[*n].jenisKelamin , "P") != 0 )
         {
             printf("ISI DENGAN P/L!!!\n");
@@ -122,7 +122,7 @@ void tambahData(struct pengguna data[], int *n){
      do
     {
         printf("Masukan berat badan : ");
-        scanf("%d", &data[*n].beratBadan);
+        scanf("%f", &data[*n].beratBadan);
         if ( data[*n].beratBadan < 38 ||  data[*n].beratBadan > 150)
         {
             printf("BERAT BADAN ABNORAML!! SILAHKAKN ISI KEMBALI \n");
@@ -133,7 +133,7 @@ void tambahData(struct pengguna data[], int *n){
     do
     {
         printf("Masukan tinggi badan : ");
-        scanf("%d", &data[*n].tinggiBadan);
+        scanf("%f", &data[*n].tinggiBadan);
         if ( data[*n].tinggiBadan < 120 ||  data[*n].tinggiBadan > 260)
         {
             printf("TINGGI BADAN ABNORAML!! SILAHKAKN ISI KEMBALI \n");
@@ -143,7 +143,7 @@ void tambahData(struct pengguna data[], int *n){
 
      do
     {
-        printf("Tingkat aktivitas \n.0 = minim gerak \n.1 = ringan (minim gerak) \n.2 = sedang (1-3 hari olahraga perminggu) \n3. = berat (6-7 hari olahraga perminggu) \n.4 = sangat berat (sehari 2 kali olahraga perminggu)) ");
+        printf("Tingkat aktivitas \n.0 = minim gerak \n.1 = ringan (1-3 hari olahraga perminggu) \n.2 = sedang (3-5 hari olahraga perminggu) \n3. = berat (6-7 hari olahraga perminggu) \n.4 = sangat berat (sehari 2 kali olahraga perminggu))\n ");
         printf("Masukan tingkat aktifitas anda : ");
         scanf("%d", &data[*n].aktifitas);
         if ( data[*n].aktifitas < 0 ||  data[*n].aktifitas > 4)
@@ -154,13 +154,13 @@ void tambahData(struct pengguna data[], int *n){
     } while (data[*n].aktifitas < 0 ||  data[*n].aktifitas > 4);
     
     hitungGizi(data , *n);
-    *n ++;
-    printf("Data berhasil ditambahkan");
+    (*n) ++;
+    printf("Data berhasil ditambahkan\n");
 }
 
 void tampilkanData(struct pengguna data[], int n){
     int i;
-    char *status[20];
+    char *status;
 
     if (n == 0)
     {
@@ -168,27 +168,27 @@ void tampilkanData(struct pengguna data[], int n){
         return;
     }
     
-    printf("No  Nama  Umur  BB  TB  IMT  Status  Kalori  Protein  Air  Gula");
+    printf("No  Nama  Umur  BB  TB  IMT  Status  Kalori  Protein  Air  Gula\n");
 
     for ( i = 0; i < n; i++)
     {
         if (data[i].status == 0)
         {
-            status[20] = "Underweight";
+            status = "Underweight";
         }
         else if (data[i].status == 1)
         {
-            status[20] = "Ideal";
+            status = "Ideal";
         }
         else if (data[i].status == 2)
         {
-            status[20] = "Overweight";
+            status = "Overweight";
         }
         else
         {
-            status[20] = "Obesitas";
+            status = "Obesitas";
         }
-        printf("%d  %s  %d  %f  %f  %f  %s  %f  %f  %f %f \n", i+1,data[i].nama,data[i].umur,data[i].beratBadan,data[i].tinggiBadan,data[i].IMT,status,data[i].kalori,data[i].protein,data[i].air,data[i].gula);
+        printf("%d  %s  %2d  %.2f  %.2f  %.1f  %s  %.2f  %.1f  %.0f %.0f \n", i+1,data[i].nama,data[i].umur,data[i].beratBadan,data[i].tinggiBadan,data[i].IMT,status,data[i].kalori,data[i].protein,data[i].air,data[i].gula);
     }
     
 }
@@ -258,15 +258,15 @@ void cariNama(struct pengguna data[], int n){
     }
     
     printf("Masukan nama yang ingin dicari : ");
-    scanf("%[^\n]s", &kunci);
+    scanf("%s", &kunci);
     found = 0;
 
-    for ( i = 0; i < n-1; i++)
+    for ( i = 0; i < n; i++)
     {
         if (strcmp(data[i].nama, kunci) == 0)
         {
-            printf("Data ditemukan");
-            printf("%d  %s  %d  %f  %f  %f  %d  %f  %f  %f %f", i+1,data[i].nama,data[i].umur,data[i].beratBadan,data[i].tinggiBadan,data[i].IMT,data[i].kalori,data[i].protein,data[i].air,data[i].gula);
+            printf("Data ditemukan di indeks ke-");
+            printf("%d  \n%s  %d  %.2f  %.2f  %.1f  %.2f  %.1f  %.0f %.0f", i+1,data[i].nama,data[i].umur,data[i].beratBadan,data[i].tinggiBadan,data[i].IMT,data[i].kalori,data[i].protein,data[i].air,data[i].gula);
             found ++;
         }
         
@@ -278,7 +278,7 @@ void cariNama(struct pengguna data[], int n){
     
 }
 
-rekap(struct pengguna data[], int n){
+void rekap(struct pengguna data[], int n){
     int i;
     float totalKalori;
     float rataKalori;
@@ -292,6 +292,7 @@ rekap(struct pengguna data[], int n){
     if (n == 0)
     {
         printf("Belum ada data");
+        return;
     }
     
     totalKalori = 0;
@@ -302,7 +303,7 @@ rekap(struct pengguna data[], int n){
     overWeight = 0;
     obesitas = 0;
 
-    for ( i = 0; i < n-1; i++)
+    for ( i = 0; i < n; i++)
     {
         totalKalori += data[i].kalori;
         if (data[i].kalori > data[idxMax].kalori)
@@ -310,7 +311,7 @@ rekap(struct pengguna data[], int n){
             idxMax = i;
         }
         
-        else if (data[i].kalori < data[idxMax].kalori)
+        else if (data[i].kalori < data[idxMin].kalori)
         {
             idxMin = i;
         }
@@ -337,15 +338,15 @@ rekap(struct pengguna data[], int n){
 
     rataKalori = totalKalori/n;
     
-    printf("=== REKAP KEBUTUHAN GIZI ===");
-    printf("Jumlah penghuni  : %d", n);
-    printf("Rata-rata kalori : %f", rataKalori);
-    printf("Kalori tertinggi: %s dengan kalori %f", data[idxMax].nama, data[idxMax].kalori);
-    printf("Kalori terendah: %s dengan kalori %f", data[idxMin].nama, data[idxMin].kalori);
-    printf("Underweight : %d", underWeight);
-    printf("Normal : %d", normal);
-    printf("Overweight : %d", overWeight);
-    printf("Obesitas : %d", obesitas);
+    printf("=== REKAP KEBUTUHAN GIZI ===\n");
+    printf("Jumlah penghuni  : %d\n", n);
+    printf("Rata-rata kalori : %.2f\n", rataKalori);
+    printf("Kalori tertinggi: %s dengan kalori %.2f\n", data[idxMax].nama, data[idxMax].kalori);
+    printf("Kalori terendah: %s dengan kalori : %.2f\n", data[idxMin].nama, data[idxMin].kalori);
+    printf("Underweight : %d\n", underWeight);
+    printf("Normal : %d\n", normal);
+    printf("Overweight : %d\n", overWeight);
+    printf("Obesitas : %d\n", obesitas);
     
 }
 
