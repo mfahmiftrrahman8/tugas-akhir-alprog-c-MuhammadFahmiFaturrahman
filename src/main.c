@@ -143,7 +143,7 @@ void tambahData(struct pengguna data[], int *n){
 
      do
     {
-        printf("Tingkat aktivitas \n.0 = minim gerak \n.1 = ringan (1-3 hari olahraga perminggu) \n.2 = sedang (3-5 hari olahraga perminggu) \n3. = berat (6-7 hari olahraga perminggu) \n.4 = sangat berat (sehari 2 kali olahraga perminggu))\n ");
+        printf("Tingkat aktivitas \n.0 = minim gerak \n.1 = ringan (1-3 hari olahraga perminggu) \n.2 = sedang (3-5 hari olahraga perminggu) \n.3 = berat (6-7 hari olahraga perminggu) \n.4 = sangat berat (sehari 2 kali olahraga perminggu))\n ");
         printf("Masukan tingkat aktifitas anda : ");
         scanf("%d", &data[*n].aktifitas);
         if ( data[*n].aktifitas < 0 ||  data[*n].aktifitas > 4)
@@ -253,7 +253,7 @@ void cariNama(struct pengguna data[], int n){
 
     if (n == 0)
     {
-        printf("DATA MASIH KOSONG!!");
+        printf("DATA MASIH KOSONG!!\n");
         return;
     }
     
@@ -266,14 +266,14 @@ void cariNama(struct pengguna data[], int n){
         if (strcmp(data[i].nama, kunci) == 0)
         {
             printf("Data ditemukan di indeks ke-");
-            printf("%d  \n%s  %d  %.2f  %.2f  %.1f  %.2f  %.1f  %.0f %.0f", i+1,data[i].nama,data[i].umur,data[i].beratBadan,data[i].tinggiBadan,data[i].IMT,data[i].kalori,data[i].protein,data[i].air,data[i].gula);
+            printf("%d  \nNama: %s  \nUmur: %d  \nTinggi badan : %.2f cm  \nBerat badan : %.2f kg  \nIMT : %.1f  \nKalori : %.2f gr  \nProtein : %.1f gr  \nAir : %.0f ml \nGula : %.0f gr\n", i+1,data[i].nama,data[i].umur,data[i].beratBadan,data[i].tinggiBadan,data[i].IMT,data[i].kalori,data[i].protein,data[i].air,data[i].gula);
             found ++;
         }
         
     }
     if (found == 0)
     {
-        printf("DATA TIDAK DITEMUKAN");
+        printf("DATA TIDAK DITEMUKAN\n");
     }
     
 }
@@ -352,45 +352,8 @@ void rekap(struct pengguna data[], int n){
 
 int main(){
     struct pengguna data[MAX];
-    int n;
+    int n = 0;
     int pilihan;
-
-    strcpy(data[0].nama, "Mufleh");
-    data[0].umur = 20;
-    strcpy(data[0].jenisKelamin, "L");
-    data[0].beratBadan = 52;
-    data[0].tinggiBadan = 170;
-    data[0].aktifitas = 1;
-
-    strcpy(data[1].nama, "Sen");
-    data[1].umur = 19;
-    strcpy(data[1].jenisKelamin, "L");
-    data[1].beratBadan = 40;
-    data[1].tinggiBadan = 160;
-    data[1].aktifitas = 1;
-
-    strcpy(data[2].nama, "Yazblue");
-    data[2].umur = 19;
-    strcpy(data[2].jenisKelamin, "L");
-    data[2].beratBadan = 54;
-    data[2].tinggiBadan = 171;
-    data[2].aktifitas = 1;
-
-    strcpy(data[3].nama, "Atuy");
-    data[3].umur = 19;
-    strcpy(data[3].jenisKelamin, "L");
-    data[3].beratBadan = 41;
-    data[3].tinggiBadan = 170;
-    data[3].aktifitas = 1;
-
-    strcpy(data[4].nama, "Deta");
-    data[4].umur = 19;
-    strcpy(data[4].jenisKelamin, "L");
-    data[4].beratBadan = 40;
-    data[4].tinggiBadan = 153;
-    data[4].aktifitas = 1;
-
-    n = 5;
 
     for (int i = 0; i < n; i++)
     {
