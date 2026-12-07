@@ -493,3 +493,8 @@ int main(){
 }
 
 ```
+
+#Kendala dan upaya perbaikan
+```text
+kendalanya mungkin bingung saat menggunakan tambah data dan upayanya adalah dengan menggunakan pointer n sebagai alamat untuk menambah data pada n
+```
