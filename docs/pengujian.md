@@ -1,3 +1,13 @@
+#Analisi Masalah
+
+#Bukti emphitize
+#Solusi dan Batasan
+#Algoritma
+#Rancangan data
+#pembagian fungsi
+#Sorting
+#Searching
+
 | No. | Skenario / input | Hasil diharapkan | Hasil aktual | Status | Catatan |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | 1 | | Alur normal dengan masukan valid.  | Data bisa ditambahkan | Berhasil ditambahkan |  Berhasil | |
