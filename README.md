@@ -1,4 +1,4 @@
-# tugas-akhir-alprog-c-Muhammad Fahmi Faturrahman - MKB 1A
+**Nama:** [Muhammad Fahmi Faturrahman] | **Kelas:** [MKB 1A]
 Tugas akhir mata kuliah algoritma dan pemrograman
 
 # Ringkasan masalah,calon pengguna,solusi,dan batasan
@@ -49,4 +49,58 @@ anak kost karena banyak dari mereka sering makan asal alias tidak mengetahui keb
 ```
 
 #Sorting
+```text
+selection sort
+Kriteria: IMT, dua arah (terendah ke tertinggi atau sebaliknya).
+```
 #Searching
+```text
+Menggunakan binery search dengan membandingkan setiap char pada string yang dicari dengan seluruh string pada nama yang disimpan pada struct pengguna data(MAX)
+```
+
+**Lingkungan pengujian**
+- Sistem operasi: Windows [versi 10 pro]
+- Compiler: gcc.exe (MinGW.org GCC-6.3.0-1) 6.3.0
+- Terminal: PowerShell
+- Editor: Visual Studio Code
+
+**Kompilasi** (C:\Users\USER\Desktop\New folder (2)\src)
+```
+gcc -Wall -Wextra src/main.c -o main
+```
+
+**Menjalankan**
+- Windows (PowerShell): `.\main`
+
+**Contoh penggunaan**
+1. Program langsung menampilkan menu. Data contoh (5 penghuni) sudah dimuat.
+2. Ketik `2` lalu Enter untuk menampilkan semua data.
+3. Ketik `3`, pilih `1` untuk mengurutkan IMT dari terendah ke tertinggi.
+4. Ketik `4`, masukkan nama (misalnya `Sen`) untuk mencari data.
+5. Ketik `5` untuk melihat rekap.
+6. Ketik `0` untuk keluar.
+
+## Dokumen
+- [Usulan masalah](docs/usulan-masalah.md)
+- [Rancangan](docs/rancangan.md)
+- [Laporan](docs/laporan.md)
+- [Pengujian](docs/pengujian.md)
+- [Catatan proses](docs/catatan-proses.md)
+- [Penggunaan AI](docs/penggunaan-ai.md)
+
+## Video Presentasi
+[link YouTube unlisted / Google Drive]
+
+## Keterbatasan
+- Data hilang saat program ditutup (tidak ada penyimpanan file).
+- Pencarian nama membedakan huruf besar dan kecil dan harus sama persis.
+- Kapasitas maksimal 30 data.
+- Rumus bersifat estimasi umum.
+
+## Sumber
+- Rumus BMR: [Harris-Benedict, cantumkan sumber yang kamu rujuk]
+- Faktor aktivitas: [sumber]
+- Kategori IMT: [sumber, misalnya Kemenkes]
+- Batas gula 10% kalori: [WHO]
+- Protein 0,8 g/kg dan air 35 ml/kg: [sumber]
+- Tidak ada kode dari pihak lain. [kalau ada, sebutkan bagiannya]
