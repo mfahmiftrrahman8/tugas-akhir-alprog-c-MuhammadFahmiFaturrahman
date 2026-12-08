@@ -1,7 +1,5 @@
 # Usulan Masalah
 
-**Nama / Kelas:** [isi nama lengkap dan kelas]
-
 ## A. Analisis Masalah
 
 Banyak orang, khususnya anak kost, memenuhi kebutuhan gizi yang belum sesuai bagi tubuhnya. Hal ini dikarenakan mereka tidak mengetahui detail kebutuhan gizi mereka, seperti kebutuhan protein, kalori, batas gula harian, zat besi, dan air minum, yang juga berbeda pada setiap orang. Perbedaan ini terjadi karena beberapa faktor seperti usia, jenis kelamin, berat badan, tinggi badan, dan aktivitas mereka. Untuk mengetahui detail kebutuhan gizinya, mereka harus menghitung satu per satu secara manual, yang merepotkan.
