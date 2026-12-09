@@ -89,7 +89,7 @@ gcc -Wall -Wextra src/main.c -o main
 - [Penggunaan AI](docs/penggunaan-ai.md)
 
 ## Video Presentasi
-[link YouTube unlisted / Google Drive]
+https://drive.google.com/drive/folders/1GX-3zeUU_pDacj7O_0vhyqyfQcVvhMjb?usp=sharing
 
 ## Keterbatasan
 - Data hilang saat program ditutup (tidak ada penyimpanan file).
@@ -98,9 +98,9 @@ gcc -Wall -Wextra src/main.c -o main
 - Rumus bersifat estimasi umum.
 
 ## Sumber
-- Rumus BMR: [Harris-Benedict, cantumkan sumber yang kamu rujuk]
-- Faktor aktivitas: [sumber]
-- Kategori IMT: [sumber, misalnya Kemenkes]
-- Batas gula 10% kalori: [WHO]
-- Protein 0,8 g/kg dan air 35 ml/kg: [sumber]
-- Tidak ada kode dari pihak lain. [kalau ada, sebutkan bagiannya]
+- Rumus BMR: ](https://hellosehat.com/nutrisi/cara-menghitung-bmr/)
+- Faktor aktivitas: https://www.alodokter.com/berapa-kalori-yang-harus-dibakar-setiap-hari-ini-penjelasannya
+- Kategori IMT: (https://www.alodokter.com/cara-menghitung-imt-dan-perannya-dalam-status-gizi)
+- Batas gula 10% kalori: https://www.alodokter.com/ini-anjuran-konsumsi-gula-garam-dan-lemak-per-hari
+- Protein 0,8 g/kg dan air 35 ml/kg: https://www.siloamhospitals.com/informasi-siloam/artikel/kebutuhan-protein-harian
+- kebutuhan air : https://www.halodoc.com/artikel/rumus-kebutuhan-cairan-dewasa-hitung-mudah-dan-praktis
